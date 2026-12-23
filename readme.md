@@ -153,6 +153,7 @@ Coolify 4.5 keeps long bind options (`propagation`, `create_host_path: false`) a
    - `/compose.coolify.yml` — Hetzner Object Storage (S3)
    - `/compose.coolify.storagebox.yml` — Hetzner Storage Box (SFTP mount)
 3. Leave **Raw Compose Deployment** off.
+   - `compose.coolify.storagebox.yml` runs the `ghcr.io/andreherberth/audiobookshelf` fork, which can add books from torrents. Downloads are staged in the `abs_metadata` volume, then moved to the Storage Box. Keep free disk space of about twice the book size.
 4. Fill environment variables in the Coolify UI:
    - Object Storage: `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_ENDPOINT`, `S3_BUCKET`, …
    - Storage Box: `STORAGEBOX_HOST`, `STORAGEBOX_USER`, and **`STORAGEBOX_PASS` as the plain password**

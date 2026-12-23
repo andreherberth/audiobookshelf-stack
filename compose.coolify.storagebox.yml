@@ -241,7 +241,10 @@ services:
     healthcheck: *rclone-health
 
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:latest
+    # Fork with torrent downloads, built by andreherberth/audiobookshelf.
+    # Set ABS_IMAGE=ghcr.io/advplyr/audiobookshelf:latest to go back to upstream.
+    image: ${ABS_IMAGE:-ghcr.io/andreherberth/audiobookshelf:latest}
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       rclone:
@@ -284,6 +287,9 @@ services:
     environment:
       TZ: ${TZ:-UTC}
       STORAGEBOX_PATH: ${STORAGEBOX_PATH:-media/}
+      # Torrents download to /metadata/torrents (server disk) and are only moved
+      # into a library that is on a live rclone mount.
+      TORRENT_REQUIRE_FUSE_MOUNT: "1"
     expose:
       - "80"
     volumes:
